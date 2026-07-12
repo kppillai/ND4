@@ -27,18 +27,7 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .lang-es{display:none;}
-  body.lang-es .lang-en{display:none;}
-  body.lang-es h1.lang-es,
-  body.lang-es h2.lang-es,
-  body.lang-es h3.lang-es,
-  body.lang-es p.lang-es,
-  body.lang-es li.lang-es,
-  body.lang-es div.lang-es{display:block;}
-  body.lang-es span.lang-es{display:inline;}
-  body.lang-es text.lang-es{display:inline;}
 
-  /* language tab */
   #langTab{
     position:fixed;
     top:50%;
@@ -52,7 +41,7 @@
     box-shadow:-2px 4px 16px rgba(0,0,0,0.22);
     overflow:hidden;
   }
-  #langTab button{
+  #langTab a, #langTab span{
     writing-mode:vertical-rl;
     text-orientation:mixed;
     border:none;
@@ -63,17 +52,17 @@
     letter-spacing:0.06em;
     font-size:13px;
     padding:18px 10px;
-    cursor:pointer;
-    transition:background 0.15s ease, color 0.15s ease;
+    text-decoration:none;
+    display:block;
   }
-  #langTab button.active{
+  #langTab .active{
     background:var(--teal);
     color:#fff;
   }
-  #langTab button:not(.active):hover{
+  #langTab a:hover{
     background:rgba(255,255,255,0.08);
   }
-  #langTab button:focus-visible{
+  #langTab a:focus-visible{
     outline:2px solid var(--gold);
     outline-offset:-2px;
   }
@@ -128,6 +117,7 @@
     font-size:13px;
     color:#BFDBDC;
     max-width:20ch;
+    display:block;
   }
 
   main section{
@@ -163,7 +153,6 @@
     margin:28px 0;
   }
   .callout strong{color:var(--rust);}
-
   .callout.equity{border-left-color:var(--gold);}
   .callout.equity strong{color:var(--gold);}
 
@@ -189,7 +178,6 @@
     color:var(--teal-deep);
   }
 
-  /* tree diagram */
   .tree-wrap{
     background:var(--paper-alt);
     border:1px solid var(--line);
@@ -238,7 +226,7 @@
     display:block;
     color:var(--gold);
   }
-  .stat-card .small{font-size:12.5px; color:#CFE3E4; margin-top:6px;}
+  .stat-card .small{font-size:12.5px; color:#CFE3E4; margin-top:6px; display:block;}
 
   footer{
     padding:48px 0 100px;
@@ -252,43 +240,34 @@
     max-width:70ch;
   }
   a{color:var(--teal);}
-
   .source-note{font-size:12.5px; color:#6B7B82; margin-top:-8px;}
 </style>
 </head>
 <body>
 
 <div id="langTab" role="group" aria-label="Language selector">
-  <button id="btnEN" class="active" onclick="setLang('en')">EN</button>
-  <button id="btnES" onclick="setLang('es')">ES</button>
+  <span class="active">EN</span>
+  <a href="es.html">ES</a>
 </div>
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow lang-en">Patient Safety &amp; Genetic Equity</span>
-    <span class="eyebrow lang-es">Seguridad del Paciente y Equidad Genética</span>
-
-    <h1 class="lang-en">One gene. One maternal line. A screening gap that could cost a life.</h1>
-    <h1 class="lang-es">Un gen. Una línea materna. Una brecha en las pruebas que podría costar una vida.</h1>
-
-    <p class="lede lang-en">A mitochondrial DNA variant in the <em>MT-ND4</em> gene has been linked to severe, sometimes fatal reactions to common general anesthetics. It is inherited only through the mother's line — and right now, there is no point-of-care test to catch it before surgery.</p>
-    <p class="lede lang-es">Una variante del ADN mitocondrial en el gen <em>MT-ND4</em> se ha relacionado con reacciones graves, a veces mortales, a anestésicos generales comunes. Se hereda únicamente por línea materna — y en este momento no existe una prueba rápida disponible para detectarla antes de una cirugía.</p>
+    <span class="eyebrow">Patient Safety &amp; Genetic Equity</span>
+    <h1>One gene. One maternal line. A screening gap that could cost a life.</h1>
+    <p class="lede">A mitochondrial DNA variant in the <em>MT-ND4</em> gene has been linked to severe, sometimes fatal reactions to common general anesthetics. It is inherited only through the mother's line — and right now, there is no point-of-care test to catch it before surgery.</p>
 
     <div class="stat-row">
       <div class="stat">
         <span class="num">m.11232T&gt;C</span>
-        <span class="lang-en label">The identified MT-ND4 point mutation</span>
-        <span class="lang-es label">La mutación puntual identificada en MT-ND4</span>
+        <span class="label">The identified MT-ND4 point mutation</span>
       </div>
       <div class="stat">
         <span class="num">0</span>
-        <span class="lang-en label">Point-of-care screening tests currently available</span>
-        <span class="lang-es label">Pruebas de detección rápida disponibles actualmente</span>
+        <span class="label">Point-of-care screening tests currently available</span>
       </div>
       <div class="stat">
         <span class="num">100%</span>
-        <span class="lang-en label">Maternal inheritance — fathers do not pass it on</span>
-        <span class="lang-es label">Herencia materna — los padres no la transmiten</span>
+        <span class="label">Maternal inheritance — fathers do not pass it on</span>
       </div>
     </div>
   </div>
@@ -298,55 +277,40 @@
   <div class="wrap">
 
     <section id="what">
-      <span class="section-kicker lang-en">What we know</span>
-      <span class="section-kicker lang-es">Lo que sabemos</span>
-      <h2 class="lang-en">A rare mutation, a well-documented pattern</h2>
-      <h2 class="lang-es">Una mutación rara, un patrón bien documentado</h2>
+      <span class="section-kicker">What we know</span>
+      <h2>A rare mutation, a well-documented pattern</h2>
 
-      <p class="lang-en">ND4 is a protein subunit of Complex I in the mitochondrial electron transport chain — the machinery inside cells that produces energy. A specific point mutation, m.11232T&gt;C, disrupts Complex I function. Because Complex I is also a direct target of volatile anesthetics like sevoflurane, and is inhibited by propofol, carriers of this mutation can experience profound, unexpected neurologic injury after routine, uneventful-seeming anesthesia.</p>
-      <p class="lang-es">ND4 es una subunidad proteica del Complejo I de la cadena de transporte de electrones mitocondrial — la maquinaria dentro de las células que produce energía. Una mutación puntual específica, m.11232T&gt;C, altera la función del Complejo I. Debido a que el Complejo I también es un blanco directo de anestésicos volátiles como el sevoflurano, y es inhibido por el propofol, quienes portan esta mutación pueden sufrir daño neurológico profundo e inesperado después de una anestesia aparentemente rutinaria y sin incidentes.</p>
+      <p>ND4 is a protein subunit of Complex I in the mitochondrial electron transport chain — the machinery inside cells that produces energy. A specific point mutation, m.11232T&gt;C, disrupts Complex I function. Because Complex I is also a direct target of volatile anesthetics like sevoflurane, and is inhibited by propofol, carriers of this mutation can experience profound, unexpected neurologic injury after routine, uneventful-seeming anesthesia.</p>
 
       <div class="callout">
-        <p class="lang-en" style="margin:0;"><strong>What makes this dangerous:</strong> most carriers show no signs of mitochondrial disease until they are exposed to anesthesia. Cases reported by the ASA, the Society for Pediatric Anesthesia, and Chile's Ministry of Health describe patients — with documented Venezuelan maternal ancestry — who appeared entirely healthy before surgery and suffered severe basal ganglia and deep gray matter injury, or death, afterward.</p>
-        <p class="lang-es" style="margin:0;"><strong>Lo que hace esto peligroso:</strong> la mayoría de los portadores no muestran signos de enfermedad mitocondrial hasta que son expuestos a la anestesia. Casos reportados por la ASA, la Sociedad de Anestesia Pediátrica y el Ministerio de Salud de Chile describen pacientes — con ascendencia materna venezolana documentada — que parecían completamente sanos antes de la cirugía y sufrieron daño severo en los ganglios basales y la sustancia gris profunda, o murieron, después.</p>
+        <p style="margin:0;"><strong>What makes this dangerous:</strong> most carriers show no signs of mitochondrial disease until they are exposed to anesthesia. Cases reported by the ASA, the Society for Pediatric Anesthesia, and Chile's Ministry of Health describe patients — with documented Venezuelan maternal ancestry — who appeared entirely healthy before surgery and suffered severe basal ganglia and deep gray matter injury, or death, afterward.</p>
       </div>
-
-      <p class="lang-en source-note">Sources: ASA/SPA joint clinical communications and AANA patient safety brief (2026).</p>
-      <p class="lang-es source-note">Fuentes: comunicaciones clínicas conjuntas de ASA/SPA y aviso de seguridad del paciente de la AANA (2026).</p>
+      <p class="source-note">Sources: ASA/SPA joint clinical communications and AANA patient safety brief (2026).</p>
 
       <div class="grid-two">
         <div class="card">
-          <h3 class="lang-en">Who is documented at risk</h3>
-          <h3 class="lang-es">Quién está documentado en riesgo</h3>
-          <p class="lang-en" style="margin:0;">To date, this specific mutation has been formally documented in patients with direct maternal Venezuelan lineage. Because mitochondrial DNA passes only through the maternal line, ancestry on the father's side is not relevant to risk.</p>
-          <p class="lang-es" style="margin:0;">Hasta la fecha, esta mutación específica ha sido documentada formalmente en pacientes con linaje materno venezolano directo. Debido a que el ADN mitocondrial se transmite únicamente por línea materna, la ascendencia por parte del padre no es relevante para el riesgo.</p>
+          <h3>Who is documented at risk</h3>
+          <p style="margin:0;">To date, this specific mutation has been formally documented in patients with direct maternal Venezuelan lineage. Because mitochondrial DNA passes only through the maternal line, ancestry on the father's side is not relevant to risk.</p>
         </div>
         <div class="card">
-          <h3 class="lang-en">Why it's an equity issue too</h3>
-          <h3 class="lang-es">Por qué también es un problema de equidad</h3>
-          <p class="lang-en" style="margin:0;">No point-of-care test exists yet. Until one does, the only safeguard is a thorough maternal family history — something that depends on patients being asked the right questions, in a language and setting where they can answer them fully.</p>
-          <p class="lang-es" style="margin:0;">Aún no existe una prueba rápida disponible. Hasta que exista una, la única protección es un historial familiar materno detallado — algo que depende de que se les hagan a los pacientes las preguntas correctas, en un idioma y contexto donde puedan responderlas por completo.</p>
+          <h3>Why it's an equity issue too</h3>
+          <p style="margin:0;">No point-of-care test exists yet. Until one does, the only safeguard is a thorough maternal family history — something that depends on patients being asked the right questions, in a language and setting where they can answer them fully.</p>
         </div>
       </div>
     </section>
 
     <section id="inheritance">
-      <span class="section-kicker lang-en">How it's inherited</span>
-      <span class="section-kicker lang-es">Cómo se hereda</span>
-      <h2 class="lang-en">Mitochondrial DNA only travels down the maternal line</h2>
-      <h2 class="lang-es">El ADN mitocondrial solo se transmite por línea materna</h2>
-      <p class="lang-en">Every person's mitochondria come from their mother's egg cell. That means a mother carrying this variant passes it to all of her children — sons and daughters alike — but only her daughters can pass it on to the next generation. Sons cannot transmit it to their own children.</p>
-      <p class="lang-es">Las mitocondrias de cada persona provienen del óvulo de su madre. Esto significa que una madre portadora de esta variante la transmite a todos sus hijos — hijos e hijas por igual — pero solo sus hijas pueden transmitirla a la siguiente generación. Los hijos varones no pueden transmitirla a sus propios hijos.</p>
+      <span class="section-kicker">How it's inherited</span>
+      <h2>Mitochondrial DNA only travels down the maternal line</h2>
+      <p>Every person's mitochondria come from their mother's egg cell. That means a mother carrying this variant passes it to all of her children — sons and daughters alike — but only her daughters can pass it on to the next generation. Sons cannot transmit it to their own children.</p>
 
       <div class="tree-wrap">
         <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="treeTitle">
           <title id="treeTitle">Maternal inheritance diagram</title>
-          <!-- Gen 1 -->
           <circle cx="360" cy="40" r="16" fill="#A93226"/>
           <text x="360" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#12232E">G1</text>
           <line x1="360" y1="56" x2="360" y2="95" stroke="#12232E" stroke-width="1.5"/>
 
-          <!-- Gen 2 -->
           <line x1="150" y1="120" x2="570" y2="120" stroke="#12232E" stroke-width="1.5"/>
           <line x1="150" y1="95" x2="150" y2="120" stroke="#12232E" stroke-width="1.5"/>
           <line x1="360" y1="95" x2="360" y2="120" stroke="#12232E" stroke-width="1.5"/>
@@ -361,7 +325,6 @@
           <circle cx="570" cy="140" r="14" fill="#A93226"/>
           <text x="570" y="172" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#12232E">Daughter — carrier</text>
 
-          <!-- Gen 3 only under daughters -->
           <line x1="150" y1="154" x2="150" y2="190" stroke="#12232E" stroke-width="1.5"/>
           <circle cx="120" cy="205" r="11" fill="#A93226"/>
           <circle cx="180" cy="205" r="11" fill="#A93226"/>
@@ -370,77 +333,53 @@
           <circle cx="540" cy="205" r="11" fill="#A93226"/>
           <circle cx="600" cy="205" r="11" fill="#A93226"/>
 
-          <!-- son's line ends, greyed out -->
           <line x1="360" y1="154" x2="360" y2="190" stroke="#B7C2C6" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <text x="360" y="230" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#7C8A90" class="lang-en">line ends here</text>
-          <text x="360" y="230" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#7C8A90" class="lang-es">la línea termina aquí</text>
+          <text x="360" y="230" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#7C8A90">line ends here</text>
 
-          <text x="130" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63" class="lang-en">all carriers</text>
-          <text x="130" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63" class="lang-es">todos portadores</text>
-          <text x="570" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63" class="lang-en">all carriers</text>
-          <text x="570" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63" class="lang-es">todos portadores</text>
+          <text x="130" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63">all carriers</text>
+          <text x="570" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63">all carriers</text>
         </svg>
-        <p class="tree-caption lang-en">Simplified diagram: every child of a carrier mother inherits the variant, but only her daughters can pass it to the next generation. This is why a thorough maternal-line family history — not the father's side — is the key screening tool available today.</p>
-        <p class="tree-caption lang-es">Diagrama simplificado: todos los hijos de una madre portadora heredan la variante, pero solo sus hijas pueden transmitirla a la siguiente generación. Por eso un historial familiar detallado de la línea materna — no del lado paterno — es la herramienta de detección clave disponible hoy.</p>
+        <p class="tree-caption">Simplified diagram: every child of a carrier mother inherits the variant, but only her daughters can pass it to the next generation. This is why a thorough maternal-line family history — not the father's side — is the key screening tool available today.</p>
       </div>
     </section>
 
     <section id="equity">
-      <span class="section-kicker lang-en">The bigger picture</span>
-      <span class="section-kicker lang-es">El panorama más amplio</span>
-      <h2 class="lang-en">Genetic testing access is uneven — and that gap has consequences</h2>
-      <h2 class="lang-es">El acceso a las pruebas genéticas es desigual — y esa brecha tiene consecuencias</h2>
+      <span class="section-kicker">The bigger picture</span>
+      <h2>Genetic testing access is uneven — and that gap has consequences</h2>
+      <p class="lead">A screening system only protects the people it reaches.</p>
 
-      <p class="lead lang-en">A screening system only protects the people it reaches.</p>
-      <p class="lead lang-es">Un sistema de detección solo protege a las personas a las que llega.</p>
-
-      <p class="lang-en">Beyond this one mutation, published research documents a persistent, well-measured gap in genetic testing access for Latino patients in the U.S. — driven by insurance coverage, provider referral rates, language access, and trust in the health system, not by interest or need. That gap is exactly the kind of thing that turns a rare genetic risk into a preventable tragedy.</p>
-      <p class="lang-es">Más allá de esta mutación en particular, la investigación publicada documenta una brecha persistente y bien medida en el acceso a pruebas genéticas para pacientes latinos en EE.&nbsp;UU. — impulsada por la cobertura de seguro, las tasas de referencia de los proveedores, el acceso al idioma y la confianza en el sistema de salud, no por falta de interés o necesidad. Esa brecha es exactamente el tipo de cosa que convierte un riesgo genético poco común en una tragedia prevenible.</p>
+      <p>Beyond this one mutation, published research documents a persistent, well-measured gap in genetic testing access for Latino patients in the U.S. — driven by insurance coverage, provider referral rates, language access, and trust in the health system, not by interest or need. That gap is exactly the kind of thing that turns a rare genetic risk into a preventable tragedy.</p>
 
       <div class="stat-grid">
         <div class="stat-card">
           <span class="big">3%</span>
-          <span class="small lang-en">of Hispanic/Latino adults in a national cohort study recalled ever receiving a genetic test, vs. 12% in the general population</span>
-          <span class="small lang-es">de adultos hispanos/latinos en un estudio de cohorte nacional recordaron haber recibido alguna vez una prueba genética, frente al 12% en la población general</span>
+          <span class="small">of Hispanic/Latino adults in a national cohort study recalled ever receiving a genetic test, vs. 12% in the general population</span>
         </div>
         <div class="stat-card">
           <span class="big">24%</span>
-          <span class="small lang-en">of Latino adults lack health insurance — a higher uninsured rate than any other racial or ethnic group in the U.S.</span>
-          <span class="small lang-es">de los adultos latinos carecen de seguro médico — una tasa de personas sin seguro más alta que la de cualquier otro grupo racial o étnico en EE.&nbsp;UU.</span>
+          <span class="small">of Latino adults lack health insurance — a higher uninsured rate than any other racial or ethnic group in the U.S.</span>
         </div>
         <div class="stat-card">
           <span class="big">27%</span>
-          <span class="small lang-en">of Latino adults report no usual source of healthcare, compared with 16% of Black adults and 14% of white adults</span>
-          <span class="small lang-es">de los adultos latinos declaran no tener una fuente habitual de atención médica, en comparación con el 16% de adultos negros y el 14% de adultos blancos</span>
+          <span class="small">of Latino adults report no usual source of healthcare, compared with 16% of Black adults and 14% of white adults</span>
         </div>
       </div>
-      <p class="source-note lang-en">Sources: Hispanic Community Health Study/Study of Latinos (HCHS/SOL); Journal of Racial and Ethnic Health Disparities; PMC systematic reviews on genetic testing access.</p>
-      <p class="source-note lang-es">Fuentes: Hispanic Community Health Study/Study of Latinos (HCHS/SOL); Journal of Racial and Ethnic Health Disparities; revisiones sistemáticas de PMC sobre acceso a pruebas genéticas.</p>
+      <p class="source-note">Sources: Hispanic Community Health Study/Study of Latinos (HCHS/SOL); Journal of Racial and Ethnic Health Disparities; PMC systematic reviews on genetic testing access.</p>
 
       <div class="callout equity">
-        <p class="lang-en" style="margin:0;"><strong>The two problems compound each other.</strong> A community already less likely to be referred for genetic counseling, less likely to have a regular doctor who knows their family history, and more likely to face language barriers in clinical settings is a community less likely to have a dangerous variant like MT-ND4 caught before it matters.</p>
-        <p class="lang-es" style="margin:0;"><strong>Los dos problemas se agravan mutuamente.</strong> Una comunidad que ya tiene menos probabilidades de ser referida a asesoría genética, menos probabilidades de tener un médico habitual que conozca su historial familiar, y más probabilidades de enfrentar barreras de idioma en entornos clínicos, es una comunidad con menos probabilidades de que una variante peligrosa como MT-ND4 sea detectada antes de que importe.</p>
+        <p style="margin:0;"><strong>The two problems compound each other.</strong> A community already less likely to be referred for genetic counseling, less likely to have a regular doctor who knows their family history, and more likely to face language barriers in clinical settings is a community less likely to have a dangerous variant like MT-ND4 caught before it matters.</p>
       </div>
     </section>
 
     <section id="action">
-      <span class="section-kicker lang-en">What advocacy looks like here</span>
-      <span class="section-kicker lang-es">Cómo se ve la incidencia aquí</span>
-      <h2 class="lang-en">Four concrete asks</h2>
-      <h2 class="lang-es">Cuatro solicitudes concretas</h2>
+      <span class="section-kicker">What advocacy looks like here</span>
+      <h2>Four concrete asks</h2>
 
       <ul class="checklist">
-        <li class="lang-en"><strong>Routine, structured maternal-ancestry questions</strong> in pre-anesthesia screening — asked in the patient's preferred language, not assumed from a chart.</li>
-        <li class="lang-es"><strong>Preguntas rutinarias y estructuradas sobre ascendencia materna</strong> en la evaluación preanestésica — formuladas en el idioma preferido del paciente, no asumidas a partir de un expediente.</li>
-
-        <li class="lang-en"><strong>Funding for a point-of-care screening test</strong> for the m.11232T&gt;C variant, so risk can be identified before the operating room rather than after an adverse event.</li>
-        <li class="lang-es"><strong>Financiamiento para una prueba de detección rápida</strong> para la variante m.11232T&gt;C, para que el riesgo pueda identificarse antes del quirófano y no después de un evento adverso.</li>
-
-        <li class="lang-en"><strong>Insurance coverage parity</strong> for genetic counseling and testing, addressing the private-coverage gap that disproportionately affects Latino patients.</li>
-        <li class="lang-es"><strong>Paridad en la cobertura de seguros</strong> para asesoría y pruebas genéticas, abordando la brecha en cobertura privada que afecta desproporcionadamente a los pacientes latinos.</li>
-
-        <li class="lang-en"><strong>Bilingual genetic counseling capacity</strong> at the primary-care level, so referral doesn't depend on a patient having to ask for it first.</li>
-        <li class="lang-es"><strong>Capacidad de asesoría genética bilingüe</strong> a nivel de atención primaria, para que la referencia no dependa de que el paciente tenga que pedirla primero.</li>
+        <li><strong>Routine, structured maternal-ancestry questions</strong> in pre-anesthesia screening — asked in the patient's preferred language, not assumed from a chart.</li>
+        <li><strong>Funding for a point-of-care screening test</strong> for the m.11232T&gt;C variant, so risk can be identified before the operating room rather than after an adverse event.</li>
+        <li><strong>Insurance coverage parity</strong> for genetic counseling and testing, addressing the private-coverage gap that disproportionately affects Latino patients.</li>
+        <li><strong>Bilingual genetic counseling capacity</strong> at the primary-care level, so referral doesn't depend on a patient having to ask for it first.</li>
       </ul>
     </section>
 
@@ -449,19 +388,9 @@
 
 <footer>
   <div class="wrap">
-    <p class="disclaimer lang-en">This page is an informational and advocacy resource, not medical advice. If you or a family member may have Venezuelan maternal ancestry and are scheduled for a procedure requiring general anesthesia, share your full maternal family history with your anesthesiologist and surgical team before the procedure. Facts on this page are drawn from ASA, SPA, and AANA clinical communications and peer-reviewed research on genetic testing access; they are summarized and paraphrased for a general audience.</p>
-    <p class="disclaimer lang-es">Esta página es un recurso informativo y de incidencia, no un consejo médico. Si usted o un familiar pueden tener ascendencia materna venezolana y tienen programado un procedimiento que requiere anestesia general, comparta su historial familiar materno completo con su anestesiólogo y equipo quirúrgico antes del procedimiento. La información de esta página proviene de comunicaciones clínicas de la ASA, la SPA y la AANA, así como de investigación revisada por pares sobre el acceso a pruebas genéticas; ha sido resumida y parafraseada para un público general.</p>
+    <p class="disclaimer">This page is an informational and advocacy resource, not medical advice. If you or a family member may have Venezuelan maternal ancestry and are scheduled for a procedure requiring general anesthesia, share your full maternal family history with your anesthesiologist and surgical team before the procedure. Facts on this page are drawn from ASA, SPA, and AANA clinical communications and peer-reviewed research on genetic testing access; they are summarized and paraphrased for a general audience.</p>
   </div>
 </footer>
-
-<script>
-  function setLang(lang){
-    document.body.classList.toggle('lang-es', lang === 'es');
-    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
-    document.getElementById('btnES').classList.toggle('active', lang === 'es');
-    document.documentElement.setAttribute('lang', lang);
-  }
-</script>
 
 </body>
 </html>
