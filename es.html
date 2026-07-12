@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conciencia sobre ND4 — Riesgo de Anestesia Mitocondrial y Equidad en Pruebas Genéticas</title>
+<style>
+  :root{
+    --ink:#12232E;
+    --paper:#F4F6F6;
+    --paper-alt:#FFFFFF;
+    --teal:#1B6B70;
+    --teal-deep:#0E3F42;
+    --rust:#A93226;
+    --gold:#C9932B;
+    --line: rgba(18,35,46,0.12);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  #langTab{
+    position:fixed;
+    top:50%;
+    right:0;
+    transform:translateY(-50%);
+    z-index:200;
+    display:flex;
+    flex-direction:column;
+    background:var(--teal-deep);
+    border-radius:10px 0 0 10px;
+    box-shadow:-2px 4px 16px rgba(0,0,0,0.22);
+    overflow:hidden;
+  }
+  #langTab a, #langTab span{
+    writing-mode:vertical-rl;
+    text-orientation:mixed;
+    border:none;
+    background:transparent;
+    color:#DCEDEE;
+    font-family:var(--sans);
+    font-weight:600;
+    letter-spacing:0.06em;
+    font-size:13px;
+    padding:18px 10px;
+    text-decoration:none;
+    display:block;
+  }
+  #langTab .active{
+    background:var(--teal);
+    color:#fff;
+  }
+  #langTab a:hover{
+    background:rgba(255,255,255,0.08);
+  }
+  #langTab a:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:-2px;
+  }
+
+  .wrap{max-width:880px; margin:0 auto; padding:0 28px;}
+
+  header.hero{
+    background:linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 100%);
+    color:#EAF3F3;
+    padding:88px 0 72px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(34px, 5.2vw, 56px);
+    line-height:1.12;
+    margin:0 0 22px;
+    max-width:16ch;
+  }
+  .hero p.lede{
+    font-size:18px;
+    max-width:56ch;
+    color:#D7E7E7;
+    margin:0 0 32px;
+  }
+  .stat-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:36px;
+    padding-top:32px;
+    border-top:1px solid rgba(255,255,255,0.18);
+  }
+  .stat{min-width:140px;}
+  .stat .num{
+    font-family:var(--serif);
+    font-size:32px;
+    color:#fff;
+    display:block;
+  }
+  .stat .label{
+    font-size:13px;
+    color:#BFDBDC;
+    max-width:20ch;
+    display:block;
+  }
+
+  main section{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  main section:last-of-type{border-bottom:none;}
+
+  h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:30px;
+    margin:0 0 8px;
+    color:var(--teal-deep);
+  }
+  .section-kicker{
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--rust);
+    margin-bottom:10px;
+    display:block;
+  }
+  p{margin:0 0 18px; max-width:70ch;}
+  .lead{font-size:18px; color:var(--teal-deep); font-family:var(--serif);}
+
+  .callout{
+    background:var(--paper-alt);
+    border-left:4px solid var(--rust);
+    padding:22px 26px;
+    border-radius:2px;
+    margin:28px 0;
+  }
+  .callout strong{color:var(--rust);}
+  .callout.equity{border-left-color:var(--gold);}
+  .callout.equity strong{color:var(--gold);}
+
+  .grid-two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    margin-top:24px;
+  }
+  @media(max-width:720px){.grid-two{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--paper-alt);
+    padding:24px;
+    border-radius:6px;
+    border:1px solid var(--line);
+  }
+  .card h3{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:19px;
+    margin:0 0 10px;
+    color:var(--teal-deep);
+  }
+
+  .tree-wrap{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:32px;
+    margin:28px 0;
+  }
+  .tree-caption{
+    font-size:13px;
+    color:#4A5B63;
+    margin-top:14px;
+    max-width:60ch;
+  }
+
+  ul.checklist{list-style:none; padding:0; margin:20px 0;}
+  ul.checklist li{
+    position:relative;
+    padding-left:30px;
+    margin-bottom:14px;
+    max-width:64ch;
+  }
+  ul.checklist li::before{
+    content:"→";
+    position:absolute;
+    left:0;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin:28px 0;
+  }
+  @media(max-width:720px){.stat-grid{grid-template-columns:1fr 1fr;}}
+  .stat-card{
+    background:var(--teal-deep);
+    color:#fff;
+    padding:20px;
+    border-radius:6px;
+  }
+  .stat-card .big{
+    font-family:var(--serif);
+    font-size:30px;
+    display:block;
+    color:var(--gold);
+  }
+  .stat-card .small{font-size:12.5px; color:#CFE3E4; margin-top:6px; display:block;}
+
+  footer{
+    padding:48px 0 100px;
+    font-size:13px;
+    color:#5A6C74;
+  }
+  footer .disclaimer{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    margin-top:8px;
+    max-width:70ch;
+  }
+  a{color:var(--teal);}
+  .source-note{font-size:12.5px; color:#6B7B82; margin-top:-8px;}
+</style>
+</head>
+<body>
+
+<div id="langTab" role="group" aria-label="Selector de idioma">
+  <a href="index.html">EN</a>
+  <span class="active">ES</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Seguridad del Paciente y Equidad Genética</span>
+    <h1>Un gen. Una línea materna. Una brecha en las pruebas que podría costar una vida.</h1>
+    <p class="lede">Una variante del ADN mitocondrial en el gen <em>MT-ND4</em> se ha relacionado con reacciones graves, a veces mortales, a anestésicos generales comunes. Se hereda únicamente por línea materna — y en este momento no existe una prueba rápida disponible para detectarla antes de una cirugía.</p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <span class="num">m.11232T&gt;C</span>
+        <span class="label">La mutación puntual identificada en MT-ND4</span>
+      </div>
+      <div class="stat">
+        <span class="num">0</span>
+        <span class="label">Pruebas de detección rápida disponibles actualmente</span>
+      </div>
+      <div class="stat">
+        <span class="num">100%</span>
+        <span class="label">Herencia materna — los padres no la transmiten</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section id="what">
+      <span class="section-kicker">Lo que sabemos</span>
+      <h2>Una mutación rara, un patrón bien documentado</h2>
+
+      <p>ND4 es una subunidad proteica del Complejo I de la cadena de transporte de electrones mitocondrial — la maquinaria dentro de las células que produce energía. Una mutación puntual específica, m.11232T&gt;C, altera la función del Complejo I. Debido a que el Complejo I también es un blanco directo de anestésicos volátiles como el sevoflurano, y es inhibido por el propofol, quienes portan esta mutación pueden sufrir daño neurológico profundo e inesperado después de una anestesia aparentemente rutinaria y sin incidentes.</p>
+
+      <div class="callout">
+        <p style="margin:0;"><strong>Lo que hace esto peligroso:</strong> la mayoría de los portadores no muestran signos de enfermedad mitocondrial hasta que son expuestos a la anestesia. Casos reportados por la ASA, la Sociedad de Anestesia Pediátrica y el Ministerio de Salud de Chile describen pacientes — con ascendencia materna venezolana documentada — que parecían completamente sanos antes de la cirugía y sufrieron daño severo en los ganglios basales y la sustancia gris profunda, o murieron, después.</p>
+      </div>
+      <p class="source-note">Fuentes: comunicaciones clínicas conjuntas de ASA/SPA y aviso de seguridad del paciente de la AANA (2026).</p>
+
+      <div class="grid-two">
+        <div class="card">
+          <h3>Quién está documentado en riesgo</h3>
+          <p style="margin:0;">Hasta la fecha, esta mutación específica ha sido documentada formalmente en pacientes con linaje materno venezolano directo. Debido a que el ADN mitocondrial se transmite únicamente por línea materna, la ascendencia por parte del padre no es relevante para el riesgo.</p>
+        </div>
+        <div class="card">
+          <h3>Por qué también es un problema de equidad</h3>
+          <p style="margin:0;">Aún no existe una prueba rápida disponible. Hasta que exista una, la única protección es un historial familiar materno detallado — algo que depende de que se les hagan a los pacientes las preguntas correctas, en un idioma y contexto donde puedan responderlas por completo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inheritance">
+      <span class="section-kicker">Cómo se hereda</span>
+      <h2>El ADN mitocondrial solo se transmite por línea materna</h2>
+      <p>Las mitocondrias de cada persona provienen del óvulo de su madre. Esto significa que una madre portadora de esta variante la transmite a todos sus hijos — hijos e hijas por igual — pero solo sus hijas pueden transmitirla a la siguiente generación. Los hijos varones no pueden transmitirla a sus propios hijos.</p>
+
+      <div class="tree-wrap">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="treeTitleEs">
+          <title id="treeTitleEs">Diagrama de herencia materna</title>
+          <circle cx="360" cy="40" r="16" fill="#A93226"/>
+          <text x="360" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#12232E">G1</text>
+          <line x1="360" y1="56" x2="360" y2="95" stroke="#12232E" stroke-width="1.5"/>
+
+          <line x1="150" y1="120" x2="570" y2="120" stroke="#12232E" stroke-width="1.5"/>
+          <line x1="150" y1="95" x2="150" y2="120" stroke="#12232E" stroke-width="1.5"/>
+          <line x1="360" y1="95" x2="360" y2="120" stroke="#12232E" stroke-width="1.5"/>
+          <line x1="570" y1="95" x2="570" y2="120" stroke="#12232E" stroke-width="1.5"/>
+
+          <circle cx="150" cy="140" r="14" fill="#A93226"/>
+          <text x="150" y="172" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#12232E">Hija — portadora</text>
+
+          <circle cx="360" cy="140" r="14" fill="#1B6B70"/>
+          <text x="360" y="172" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#12232E">Hijo — portador</text>
+
+          <circle cx="570" cy="140" r="14" fill="#A93226"/>
+          <text x="570" y="172" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#12232E">Hija — portadora</text>
+
+          <line x1="150" y1="154" x2="150" y2="190" stroke="#12232E" stroke-width="1.5"/>
+          <circle cx="120" cy="205" r="11" fill="#A93226"/>
+          <circle cx="180" cy="205" r="11" fill="#A93226"/>
+
+          <line x1="570" y1="154" x2="570" y2="190" stroke="#12232E" stroke-width="1.5"/>
+          <circle cx="540" cy="205" r="11" fill="#A93226"/>
+          <circle cx="600" cy="205" r="11" fill="#A93226"/>
+
+          <line x1="360" y1="154" x2="360" y2="190" stroke="#B7C2C6" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="360" y="230" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#7C8A90">la línea termina aquí</text>
+
+          <text x="130" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63">todos portadores</text>
+          <text x="570" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#4A5B63">todos portadores</text>
+        </svg>
+        <p class="tree-caption">Diagrama simplificado: todos los hijos de una madre portadora heredan la variante, pero solo sus hijas pueden transmitirla a la siguiente generación. Por eso un historial familiar detallado de la línea materna — no del lado paterno — es la herramienta de detección clave disponible hoy.</p>
+      </div>
+    </section>
+
+    <section id="equity">
+      <span class="section-kicker">El panorama más amplio</span>
+      <h2>El acceso a las pruebas genéticas es desigual — y esa brecha tiene consecuencias</h2>
+      <p class="lead">Un sistema de detección solo protege a las personas a las que llega.</p>
+
+      <p>Más allá de esta mutación en particular, la investigación publicada documenta una brecha persistente y bien medida en el acceso a pruebas genéticas para pacientes latinos en EE.&nbsp;UU. — impulsada por la cobertura de seguro, las tasas de referencia de los proveedores, el acceso al idioma y la confianza en el sistema de salud, no por falta de interés o necesidad. Esa brecha es exactamente el tipo de cosa que convierte un riesgo genético poco común en una tragedia prevenible.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="big">3%</span>
+          <span class="small">de adultos hispanos/latinos en un estudio de cohorte nacional recordaron haber recibido alguna vez una prueba genética, frente al 12% en la población general</span>
+        </div>
+        <div class="stat-card">
+          <span class="big">24%</span>
+          <span class="small">de los adultos latinos carecen de seguro médico — una tasa de personas sin seguro más alta que la de cualquier otro grupo racial o étnico en EE.&nbsp;UU.</span>
+        </div>
+        <div class="stat-card">
+          <span class="big">27%</span>
+          <span class="small">de los adultos latinos declaran no tener una fuente habitual de atención médica, en comparación con el 16% de adultos negros y el 14% de adultos blancos</span>
+        </div>
+      </div>
+      <p class="source-note">Fuentes: Hispanic Community Health Study/Study of Latinos (HCHS/SOL); Journal of Racial and Ethnic Health Disparities; revisiones sistemáticas de PMC sobre acceso a pruebas genéticas.</p>
+
+      <div class="callout equity">
+        <p style="margin:0;"><strong>Los dos problemas se agravan mutuamente.</strong> Una comunidad que ya tiene menos probabilidades de ser referida a asesoría genética, menos probabilidades de tener un médico habitual que conozca su historial familiar, y más probabilidades de enfrentar barreras de idioma en entornos clínicos, es una comunidad con menos probabilidades de que una variante peligrosa como MT-ND4 sea detectada antes de que importe.</p>
+      </div>
+    </section>
+
+    <section id="action">
+      <span class="section-kicker">Cómo se ve la incidencia aquí</span>
+      <h2>Cuatro solicitudes concretas</h2>
+
+      <ul class="checklist">
+        <li><strong>Preguntas rutinarias y estructuradas sobre ascendencia materna</strong> en la evaluación preanestésica — formuladas en el idioma preferido del paciente, no asumidas a partir de un expediente.</li>
+        <li><strong>Financiamiento para una prueba de detección rápida</strong> para la variante m.11232T&gt;C, para que el riesgo pueda identificarse antes del quirófano y no después de un evento adverso.</li>
+        <li><strong>Paridad en la cobertura de seguros</strong> para asesoría y pruebas genéticas, abordando la brecha en cobertura privada que afecta desproporcionadamente a los pacientes latinos.</li>
+        <li><strong>Capacidad de asesoría genética bilingüe</strong> a nivel de atención primaria, para que la referencia no dependa de que el paciente tenga que pedirla primero.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">Esta página es un recurso informativo y de incidencia, no un consejo médico. Si usted o un familiar pueden tener ascendencia materna venezolana y tienen programado un procedimiento que requiere anestesia general, comparta su historial familiar materno completo con su anestesiólogo y equipo quirúrgico antes del procedimiento. La información de esta página proviene de comunicaciones clínicas de la ASA, la SPA y la AANA, así como de investigación revisada por pares sobre el acceso a pruebas genéticas; ha sido resumida y parafraseada para un público general.</p>
+  </div>
+</footer>
+
+</body>
+</html>
